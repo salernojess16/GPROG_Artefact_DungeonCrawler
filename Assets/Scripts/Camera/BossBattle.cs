@@ -1,16 +1,38 @@
 using UnityEngine;
 
-public class IBossBattle : MonoBehaviour
+public class BossBattle : ICameraStrategy
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+   
+    public float lerpSpeed = 1.25f;
+    private float ZoomInAmount = 6f;
+    private float zoom;
+    private float MaxZoomedIn = 6f;
+    private bool hasInitialised = false; //not a monobehavour 
 
-    // Update is called once per frame
-    void Update()
+
+    public void UpdateCamera(Camera camera)
     {
-        
+        if (!hasInitialised)
+        {
+            zoom = camera.orthographicSize;
+            hasInitialised = true;
+
+        }
+
+        zoom = Mathf.Lerp(zoom, ZoomInAmount, Time.deltaTime * lerpSpeed);
+
+        if (zoom <= MaxZoomedIn)
+        {
+            zoom = MaxZoomedIn;
+        }
+
+        camera.orthographicSize = zoom;
+
+
+
+
+
     }
 }
+
+

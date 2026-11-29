@@ -20,7 +20,8 @@ public class CameraManager : MonoBehaviour
 
     private void Start() //makinng followplayer the first when game starts
     {
-        SetStrategy(new FollowPlayer(player));
+        //SetStrategy(new FollowPlayer(player));
+        SetStrategy(new BossBattle());
     }
     private void LateUpdate()    //changed to lateupdate become the player was flickering strangely didntwork but read up its better this way anyway. change rigidbody to interpelaate to fix it aswell 
     {
