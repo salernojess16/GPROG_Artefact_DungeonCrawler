@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Heal : MonoBehaviour
 {
-    public float value = 5f;
+    
     private GameObject Player;
     public AudioSource sound;
     private PlayerStats playerStats;
@@ -22,10 +22,14 @@ public class Heal : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D Player)
     {
-        sound.pitch = Random.Range(0.8f, 1.2f);
-        AudioSource.PlayClipAtPoint(sound.clip, transform.position);
-        playerStats.Heal();
-        Destroy(gameObject);
+
+        if (playerStats != null)
+        {
+            sound.pitch = Random.Range(0.8f, 1.2f);
+            AudioSource.PlayClipAtPoint(sound.clip, transform.position);
+            playerStats.Heal();
+            Destroy(gameObject);
+        }
         
     }
 

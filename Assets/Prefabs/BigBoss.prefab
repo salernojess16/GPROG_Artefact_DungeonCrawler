@@ -203,7 +203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateManager
   rb: {fileID: 2462330254552186469}
   enemyStats: {fileID: 147244716827360504}
-  coinPrefab: {fileID: 7772101356442774313, guid: 915d50913be48b94284d7c51fa03b51e, type: 3}
+  coinPrefab: {fileID: 8786693496334481816, guid: e028311f49438344eb73799a1f09ebdc, type: 3}
   playerDistance: 10
 --- !u!82 &2934076920675724667
 AudioSource:

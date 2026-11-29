@@ -15,6 +15,7 @@ public class PlayerStats : MonoBehaviour
     public float knockbackForce = 8f;
     public float heal = 15;
     public bool isDead = false;
+    public bool hasKey = false;
 
     public AudioSource hurtSound;
 
@@ -44,6 +45,11 @@ public class PlayerStats : MonoBehaviour
             isDead = true;
 
         }
+
+        if (hasKey)
+        {
+            Debug.Log("has key");
+                }
     }
    
 

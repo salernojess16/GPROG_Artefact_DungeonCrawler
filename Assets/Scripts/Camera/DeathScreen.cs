@@ -15,7 +15,7 @@ public class DeathScreen : ICameraStrategy
         {
             zoom = camera.orthographicSize;
             hasInitialised = true;
-            Debug.Log("has intitialised");
+            
         }
 
         zoom = Mathf.Lerp(zoom,ZoomOutAmount,Time.deltaTime * lerpSpeed);
@@ -27,7 +27,7 @@ public class DeathScreen : ICameraStrategy
 
         camera.orthographicSize = zoom;
 
-        Debug.Log("has zoomed out ");
+        
 
 
        

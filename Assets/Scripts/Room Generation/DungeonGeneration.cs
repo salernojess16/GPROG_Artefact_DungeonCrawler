@@ -8,8 +8,8 @@ public class DungeonGeneration : MonoBehaviour
     //i want to spawn 8 rooms using insert() and addedge() and NO branching, linear simple
 
     //i want controlled randomness following the 8 rooms and how many i want per game 
-    private DungeonGraph dungeonGraph = new DungeonGraph();  //instance of the graph 
-    private List<RoomNode.roomType> roomTypes = new List<RoomNode.roomType>();  //list adds the enum to the lsit
+    public DungeonGraph dungeonGraph = new DungeonGraph();  //instance of the graph . now public cos i need to access it in the renderer 
+    public List<RoomNode.roomType> roomTypes = new List<RoomNode.roomType>();  //list adds the enum to the lsit
 
     private void Awake()
     {//conditions, the amount of rooms we want everytime
@@ -41,9 +41,19 @@ public class DungeonGeneration : MonoBehaviour
 
             //debug log to see
             RoomNode room = dungeonGraph.Find(i);
-            Debug.Log("room id: " + room.getId() + " Room Type: " + room.getRoom());
+            Debug.Log("room id: " + room.getId() + " Room type: " + room.getRoom());
         }
        
+    }
+
+    //getter for the graph as i need the information for the renderer . i am understanding getters and like how functions work much clearer now.
+    // especially having to return things an the syntax and why its presented like that
+
+    public DungeonGraph getGraph()
+    {
+
+        return dungeonGraph;
+    
     }
 
 
