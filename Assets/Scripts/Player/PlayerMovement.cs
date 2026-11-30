@@ -18,12 +18,14 @@ public class PlayerMovement : MonoBehaviour
     public AudioSource sound;
 
     public GameObject popUpPrefab;
+    public CameraManager cameraManager;
 
     void Start()
     {
         // initualise reference
         rb = this.GetComponent<Rigidbody2D>();
         playerStats = this.GetComponent<PlayerStats>();
+        cameraManager = FindFirstObjectByType<CameraManager>();
      
     }
 
@@ -97,6 +99,26 @@ public class PlayerMovement : MonoBehaviour
        
       
 
+    }
+
+
+    //big boss 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+       
+        if (other.CompareTag("BigBoss"))
+        {
+            Debug.Log("on the boss");
+            cameraManager.SetStrategy(new BossBattle(other.transform));
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("BigBoss"))
+        {
+            cameraManager.SetStrategy(new FollowPlayer(transform)); //got really confused with the paremeter of player
+        }
     }
 
 }

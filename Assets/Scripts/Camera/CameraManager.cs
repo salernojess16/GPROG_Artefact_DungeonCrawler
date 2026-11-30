@@ -1,6 +1,8 @@
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class CameraManager : MonoBehaviour
 {
@@ -8,6 +10,8 @@ public class CameraManager : MonoBehaviour
     public Transform player;
     public Camera gameCamera;
     private PlayerStats playerStats;
+    public Volume volume;
+    private Vignette vignette;
 
 
 
@@ -15,23 +19,18 @@ public class CameraManager : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         playerStats = player.GetComponent<PlayerStats>();
+        volume.profile.TryGet(out vignette);
     }
 
 
     private void Start() //makinng followplayer the first when game starts
     {
-        //SetStrategy(new FollowPlayer(player));
-        SetStrategy(new BossBattle());
+        SetStrategy(new FollowPlayer(player));
+      
     }
     private void LateUpdate()    //changed to lateupdate become the player was flickering strangely didntwork but read up its better this way anyway. change rigidbody to interpelaate to fix it aswell 
     {
         UpdateCamera();
-
-        if (Input.GetKeyDown(KeyCode.K))//cheatcode
-        {
-            playerStats.hp = 0;
-        }
-
 
         if (playerStats.hp <= 0)
         {
@@ -46,14 +45,40 @@ public class CameraManager : MonoBehaviour
         }
     }
 
-   
-
-    
+           
     public void SetStrategy(ICameraStrategy Strategy)  //change which camera is being used
     {
 
         currentStrategy = Strategy;
+       // Debug.Log("Current strategy: " + Strategy.GetType().Name);
+
+        if (currentStrategy is BossBattle)
+        {
+            vignetteSwitch(true);
+        }
+        else
+        {
+            vignetteSwitch(false);
+        }
 
 
+    }
+
+   
+
+
+
+    //vignette on and off
+
+    public void vignetteSwitch(bool state)
+    {
+        if (state)
+        {
+            vignette.active = true;
+        }
+        else
+        {
+            vignette.active = false;
+        }
     }
 }

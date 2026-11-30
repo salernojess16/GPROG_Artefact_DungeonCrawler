@@ -22,12 +22,13 @@ public class Key : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D Player)
     {
-
+        Debug.Log("key touch playa");
         if (playerStats != null)
         {
 
             playerStats.hasKey = true;
             Destroy(gameObject);
+            Debug.Log("has key");
         }
 
       
